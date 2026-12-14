@@ -1,0 +1,35 @@
+# Tiny model, a few steps, CPU. CI and `scripts/run_cpu_smoke.sh` use this.
+# The loss it prints is a smoke measurement, not a Bangla pretraining result.
+seed: 7
+output_dir: runs/smoke
+max_steps: 8
+micro_batch_size: 2
+grad_accumulation: 2
+seq_len: 32
+lr: 0.003
+weight_decay: 0.0
+betas: [0.9, 0.95]
+warmup_steps: 2
+grad_clip: 1.0
+precision: fp32
+log_every: 1
+save_every: 4
+resume_from: null
+train_path: data/sample/bangla.txt
+text_field: text
+tokenizer: byte
+device: cpu
+activation_checkpointing: false
+logging:
+  wandb: false
+  tensorboard: false
+  wandb_project: bangla-llm
+distributed:
+  backend: none
+model:
+  type: tiny
+  vocab_size: 257
+  hidden_size: 64
+  num_layers: 2
+  num_heads: 4
+  intermediate_size: 128

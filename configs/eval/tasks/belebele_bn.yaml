@@ -1,0 +1,19 @@
+task: belebele_bn
+dataset_path: facebook/belebele
+dataset_name: ben_Beng
+output_type: multiple_choice
+test_split: test
+description: >
+  Belebele Bengali (ben_Beng) multiple-choice reading comprehension.
+  The dataset card says the set is for testing only, licence CC BY-SA 4.0.
+doc_to_text: "{{flores_passage}}\nপ্রশ্ন: {{question}}\nউত্তর:"
+doc_to_choice: "{{[mc_answer1, mc_answer2, mc_answer3, mc_answer4]}}"
+doc_to_target: "{{correct_answer_num - 1}}"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+  license: CC BY-SA 4.0
+  license_url: https://huggingface.co/datasets/facebook/belebele

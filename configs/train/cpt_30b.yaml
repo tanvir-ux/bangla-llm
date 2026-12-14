@@ -1,0 +1,35 @@
+# 30B-class continued pretraining. Qwen2.5-32B is the loadable checkpoint.
+# docs/training_plan.md sizes a bias-free 30B planning shape separately;
+# that shape is not this Hub id.
+seed: 1
+output_dir: runs/cpt_30b
+max_steps: 30000
+micro_batch_size: 1
+grad_accumulation: 32
+seq_len: 4096
+lr: 0.000015
+weight_decay: 0.1
+betas: [0.9, 0.95]
+warmup_steps: 500
+grad_clip: 1.0
+precision: bf16
+log_every: 1
+save_every: 250
+resume_from: null
+train_path: data/out/open_bn/shards
+text_field: text
+tokenizer: hf
+tokenizer_path: artifacts/tokenizer/qwen32b_bn
+device: cuda
+activation_checkpointing: true
+logging:
+  wandb: false
+  tensorboard: true
+  wandb_project: bangla-llm
+distributed:
+  backend: fsdp
+  fsdp_config: configs/train/fsdp_full_shard.yaml
+model:
+  type: hf
+  name: Qwen/Qwen2.5-32B
+  resize_embeddings: mean

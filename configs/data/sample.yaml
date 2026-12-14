@@ -1,0 +1,39 @@
+# CPU smoke corpus. The JSONL is original fixture text, not a redistributed dump.
+output_dir: data/out/sample
+dataset_name: bangla-sample-smoke
+dataset_license: other
+sources:
+  - kind: local
+    name: sample_fixture
+    path: data/sample/corpus.jsonl
+    license: "Original short texts written as a CPU smoke fixture. Not a redistributed corpus."
+    dataset_url: data/sample/corpus.jsonl
+normalize:
+  digits: bengali
+  pipe_to_danda: true
+langid:
+  min_bengali_ratio: 0.7
+  min_letters: 15
+quality:
+  min_chars: 40
+  max_chars: 20000
+  min_words: 5
+  max_url_count: 2
+  max_digit_ratio: 0.25
+  max_punct_ratio: 0.4
+  max_repetition: 0.2
+  repetition_ngram: 8
+  min_unique_word_ratio: 0.3
+  max_word_chars: 80
+dedup:
+  exact: true
+  near: true
+  ngram: 5
+  num_perm: 64
+  threshold: 0.8
+  seed: 17
+  pairwise_limit: 5000
+  lsh_rows: 4
+shards:
+  max_docs: 4
+  max_bytes: 1000000

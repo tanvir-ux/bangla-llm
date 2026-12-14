@@ -1,0 +1,41 @@
+# Gated web-crawl sources. The pipeline will not start until
+# acknowledge_license is true. Read configs/data/sources.yaml first.
+output_dir: data/out/web_crawl_bn
+dataset_name: bangla-web-crawl
+dataset_license: other
+sources:
+  - catalog: oscar_2301_bn
+    acknowledge_license: false
+    max_docs: 100
+  - catalog: culturax_bn
+    acknowledge_license: false
+    max_docs: 100
+normalize:
+  digits: preserve
+  pipe_to_danda: true
+langid:
+  min_bengali_ratio: 0.85
+  min_letters: 40
+quality:
+  min_chars: 200
+  max_chars: 200000
+  min_words: 30
+  max_url_count: 2
+  max_digit_ratio: 0.25
+  max_punct_ratio: 0.3
+  max_repetition: 0.25
+  repetition_ngram: 10
+  min_unique_word_ratio: 0.3
+  max_word_chars: 60
+dedup:
+  exact: true
+  near: true
+  ngram: 5
+  num_perm: 128
+  threshold: 0.75
+  seed: 17
+  pairwise_limit: 20000
+  lsh_rows: 4
+shards:
+  max_docs: 100000
+  max_bytes: 67108864

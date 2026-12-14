@@ -1,0 +1,13 @@
+# Production extension. The base model id is configurable; Qwen2.5-0.5B is
+# a small Qwen-family default. Swap base_model for a Llama-family id such as
+# meta-llama/Llama-3.2-1B when that checkpoint is the continued-pretraining base.
+# This config is not used by CI.
+corpus: data/out/open_bn/shards
+benchmark_corpus: data/sample/heldout.txt
+base_model: Qwen/Qwen2.5-0.5B
+vocab_size: 16000
+model_type: bpe
+character_coverage: 0.9995
+output_dir: artifacts/tokenizer/qwen_bn
+label: qwen-bn
+text_field: text

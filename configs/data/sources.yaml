@@ -1,0 +1,100 @@
+# Licence catalogue for Bangla pretraining sources.
+# The pipeline refuses a source marked license_review_required unless the
+# run config sets acknowledge_license: true.
+# "enabled" means the source is part of the default open mix. It does not
+# change the upstream licence.
+
+sources:
+  wikipedia_bn:
+    kind: huggingface
+    hub_id: wikimedia/wikipedia
+    subset: "20231101.bn"
+    split: train
+    text_field: text
+    id_field: id
+    meta_fields: [url, title]
+    license: "CC BY-SA 3.0 and GFDL, as stated on the Wikimedia Wikipedia dataset card"
+    license_url: https://dumps.wikimedia.org/legal.html
+    dataset_url: https://huggingface.co/datasets/wikimedia/wikipedia
+    gated: false
+    enabled: true
+    license_review_required: false
+    notes: >
+      143,069 Bengali articles in the 20231101.bn config. Share-alike applies.
+      Live Bengali Wikipedia text is also offered under CC BY-SA 4.0; this
+      dump's card still names CC BY-SA 3.0 and the GFDL.
+
+  indiccorp_v2_bn:
+    kind: huggingface
+    hub_id: ai4bharat/IndicCorpV2
+    subset: indiccorp_v2
+    data_dir: data/ben_Beng
+    split: train
+    text_field: text
+    license: "CC0, as stated by AI4Bharat on the IndicCorpV2 dataset card"
+    license_url: https://huggingface.co/datasets/ai4bharat/IndicCorpV2
+    dataset_url: https://huggingface.co/datasets/ai4bharat/IndicCorpV2
+    gated: false
+    enabled: true
+    license_review_required: false
+    notes: >
+      data_dir follows the dataset card's Telugu example (data/tel_Telu)
+      with the language code replaced by ben_Beng. Confirm the path against
+      the hub file tree before a full pull.
+
+  sangraha_bn_verified:
+    kind: huggingface
+    hub_id: ai4bharat/sangraha
+    data_dir: verified/ben
+    split: train
+    text_field: text
+    id_field: doc_id
+    license: "CC BY 4.0, as declared on the Sangraha dataset card"
+    license_url: https://huggingface.co/datasets/ai4bharat/sangraha
+    dataset_url: https://huggingface.co/datasets/ai4bharat/sangraha
+    gated: false
+    enabled: true
+    license_review_required: false
+    notes: >
+      Verified Bengali split only. The synthetic split is machine-translated
+      Wikimedia text and is a separate config; it is not selected here.
+      The dataset card lists about 10.6B verified Bengali tokens and about
+      30.0B Bengali tokens across verified, synthetic, and unverified.
+
+  oscar_2301_bn:
+    kind: huggingface
+    hub_id: oscar-corpus/OSCAR-2301
+    subset: bn
+    split: train
+    text_field: text
+    license: >
+      Packaging, metadata, and annotations are CC0. OSCAR states that it does
+      not hold copyright in the text, which is derived from the November/December
+      2022 Common Crawl snapshot.
+    license_url: https://huggingface.co/datasets/oscar-corpus/OSCAR-2301
+    dataset_url: https://huggingface.co/datasets/oscar-corpus/OSCAR-2301
+    gated: true
+    enabled: false
+    license_review_required: true
+    notes: >
+      Not a permissive licence for the crawled text. Access on the Hub is
+      gated. Left out of the default mix.
+
+  culturax_bn:
+    kind: huggingface
+    hub_id: uonlp/CulturaX
+    subset: bn
+    split: train
+    text_field: text
+    license: >
+      CulturaX follows the licences of mC4 (ODC-By) and OSCAR. See the
+      CulturaX dataset card. The crawled text is not a single permissive grant.
+    license_url: https://huggingface.co/datasets/uonlp/CulturaX
+    dataset_url: https://huggingface.co/datasets/uonlp/CulturaX
+    gated: true
+    enabled: false
+    license_review_required: true
+    notes: >
+      The dataset card's Bangla row lists 12,436,596 documents and 9.57B tokens
+      under CulturaX's own tokenizer. Those figures are the publisher's, not a
+      measurement from this repository. Access is gated. Left out of the default mix.

@@ -1,0 +1,14 @@
+# Trains a small SentencePiece BPE on the fixture and merges it into a
+# byte-level BPE trained on data/sample/english.txt. No Hub download.
+corpus: data/sample/bangla.txt
+benchmark_corpus: data/sample/heldout.txt
+base_corpus: data/sample/english.txt
+base_vocab_size: 400
+vocab_size: 400
+model_type: bpe
+character_coverage: 1.0
+# Off for the fixture: byte fallback reserves 256 slots, which is larger than
+# this smoke vocabulary. Production configs leave it on.
+byte_fallback: false
+output_dir: artifacts/tokenizer/sample
+label: cpu-smoke-sample

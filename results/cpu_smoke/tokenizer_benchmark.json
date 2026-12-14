@@ -1,0 +1,28 @@
+{
+  "label": "cpu-smoke-sample",
+  "note": "Measured on the texts in this run. Fertility is tokens per word; lower is better. chars_per_token is the compression figure; higher is better.",
+  "base": {
+    "documents": 4,
+    "words": 50,
+    "chars": 313,
+    "bytes": 845,
+    "tokens": 845,
+    "tokens_per_word": 16.9,
+    "tokens_per_char": 2.6996805111821085,
+    "chars_per_token": 0.37041420118343193,
+    "bytes_per_token": 1.0
+  },
+  "extended": {
+    "documents": 4,
+    "words": 50,
+    "chars": 313,
+    "bytes": 845,
+    "tokens": 163,
+    "tokens_per_word": 3.26,
+    "tokens_per_char": 0.5207667731629393,
+    "chars_per_token": 1.9202453987730062,
+    "bytes_per_token": 5.184049079754601
+  },
+  "fertility_ratio_extended_over_base": 0.19289940828402366,
+  "compression_ratio_extended_over_base": 5.184049079754602
+}
