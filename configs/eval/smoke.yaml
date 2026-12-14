@@ -1,0 +1,14 @@
+# Perplexity of the CPU smoke checkpoint on the held-out fixture.
+# Public Bangla tasks are validated and listed as not_run.
+train_config: configs/train/smoke_cpu.yaml
+checkpoint: runs/smoke/checkpoint-8
+heldout_path: data/sample/heldout.txt
+seq_len: 32
+max_sequences: 4
+device: cpu
+output_dir: results/cpu_smoke
+note: >
+  CPU smoke report for the tiny randomly initialized model after a few
+  optimizer steps on the fixture. The perplexity is a real measurement of
+  that run. It is not a Bangla benchmark score. Public tasks stay not_run
+  until a GPU checkpoint is scored with lm-evaluation-harness.

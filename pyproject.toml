@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bangla-llm"
+version = "0.1.0"
+description = "Bangla (Bengali) LLM training stack: corpus cleaning, tokenizer extension, distributed continued pretraining, and evaluation."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Alawaf Technologies Limited" }]
+keywords = ["bangla", "bengali", "llm", "tokenizer", "fsdp", "deepspeed"]
+classifiers = [
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "datasets>=2.20",
+    "huggingface-hub>=0.24",
+    "numpy>=1.26",
+    "pyyaml>=6",
+    "sentencepiece>=0.2",
+    "torch>=2.4",
+    "tqdm>=4.66",
+    "transformers>=4.44",
+    "tokenizers>=0.20",
+    "xxhash>=3.4",
+]
+
+[project.optional-dependencies]
+deepspeed = ["deepspeed>=0.15"]
+tracking = ["wandb>=0.17", "tensorboard>=2.17"]
+eval = ["lm-eval>=0.4.4"]
+
+[project.scripts]
+bangla-data = "bangla_llm.cli:data_main"
+bangla-tokenizer = "bangla_llm.cli:tokenizer_main"
+bangla-train = "bangla_llm.cli:train_main"
+bangla-eval = "bangla_llm.cli:eval_main"
+bangla-plan = "bangla_llm.cli:plan_main"
+bangla-hub = "bangla_llm.cli:hub_main"
+
+[dependency-groups]
+dev = ["pytest>=8.2", "ruff>=0.6"]
+
+# Default torch wheel is the CPU build so CI and the smoke path install quickly.
+# GPU nodes should install a CUDA wheel; see README, "GPU environment".
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/*" = ["I001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,41 @@
+{
+  "checkpoint": "runs/smoke/checkpoint-8",
+  "note": "CPU smoke report for the tiny randomly initialized model after a few optimizer steps on the fixture. The perplexity is a real measurement of that run. It is not a Bangla benchmark score. Public tasks stay not_run until a GPU checkpoint is scored with lm-evaluation-harness.\n",
+  "measured": [
+    {
+      "task": "heldout_perplexity",
+      "metric": "perplexity",
+      "value": 2855700.222734746,
+      "nll": 14.864827632904053,
+      "tokens": 128,
+      "status": "measured",
+      "detail": "CPU smoke perplexity of the tiny model on the held-out sample file. Not a Bangla benchmark score."
+    }
+  ],
+  "not_run": [
+    {
+      "task": "belebele_bn",
+      "dataset_path": "facebook/belebele",
+      "dataset_name": "ben_Beng",
+      "license": "CC BY-SA 4.0",
+      "status": "not_run",
+      "reason": "No score is recorded. Run lm-evaluation-harness on a GPU checkpoint with the command from bangla_llm.eval.harness.lm_eval_command."
+    },
+    {
+      "task": "indicxnli_bn",
+      "dataset_path": "Divyanshu/indicxnli",
+      "dataset_name": "bn",
+      "license": "CC BY-NC 4.0",
+      "status": "not_run",
+      "reason": "No score is recorded. Run lm-evaluation-harness on a GPU checkpoint with the command from bangla_llm.eval.harness.lm_eval_command."
+    },
+    {
+      "task": "sib200_bn",
+      "dataset_path": "Davlan/sib200",
+      "dataset_name": "ben_Beng",
+      "license": "CC BY-SA 4.0",
+      "status": "not_run",
+      "reason": "No score is recorded. Run lm-evaluation-harness on a GPU checkpoint with the command from bangla_llm.eval.harness.lm_eval_command."
+    }
+  ]
+}

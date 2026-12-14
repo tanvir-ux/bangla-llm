@@ -1,0 +1,35 @@
+# Continued pretraining of a 1B-class Llama checkpoint on one 8-GPU node.
+# Tokenizer path is produced by configs/tokenizer/extend_qwen.yaml after
+# base_model is pointed at this same checkpoint.
+seed: 1
+output_dir: runs/cpt_1b
+max_steps: 10000
+micro_batch_size: 2
+grad_accumulation: 8
+seq_len: 4096
+lr: 0.0001
+weight_decay: 0.1
+betas: [0.9, 0.95]
+warmup_steps: 200
+grad_clip: 1.0
+precision: bf16
+log_every: 1
+save_every: 500
+resume_from: null
+train_path: data/out/open_bn/shards
+text_field: text
+tokenizer: hf
+tokenizer_path: artifacts/tokenizer/llama1b_bn
+device: cuda
+activation_checkpointing: true
+logging:
+  wandb: false
+  tensorboard: true
+  wandb_project: bangla-llm
+distributed:
+  backend: fsdp
+  fsdp_config: configs/train/fsdp_full_shard.yaml
+model:
+  type: hf
+  name: meta-llama/Llama-3.2-1B
+  resize_embeddings: mean

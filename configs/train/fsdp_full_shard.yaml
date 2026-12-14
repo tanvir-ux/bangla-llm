@@ -1,0 +1,10 @@
+# FSDP equivalent of ZeRO-3: parameters, gradients, and optimizer state sharded.
+# One 8-GPU HGX node, or any world size torchrun provides.
+sharding_strategy: FULL_SHARD
+cpu_offload: false
+use_orig_params: true
+activation_checkpointing: true
+mixed_precision:
+  param_dtype: bf16
+  reduce_dtype: fp32
+  buffer_dtype: bf16

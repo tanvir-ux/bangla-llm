@@ -1,0 +1,25 @@
+task: indicxnli_bn
+dataset_path: Divyanshu/indicxnli
+dataset_name: bn
+output_type: multiple_choice
+test_split: test
+validation_split: validation
+description: >
+  IndicXNLI Bengali natural-language inference. The dataset card's licensing
+  section restricts the contents to non-commercial research under CC BY-NC 4.0.
+  The Hub metadata tag has also displayed cc0-1.0; the card text is the
+  restriction this config follows. Labels: 0 entailment, 1 neutral, 2 contradiction.
+doc_to_text: "প্রসঙ্গ: {{premise}}\nঅনুমান: {{hypothesis}}\nসম্পর্ক:"
+doc_to_choice:
+  - entailment
+  - neutral
+  - contradiction
+doc_to_target: "{{label}}"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0
+  license: CC BY-NC 4.0
+  license_url: https://huggingface.co/datasets/Divyanshu/indicxnli

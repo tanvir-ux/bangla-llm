@@ -1,0 +1,35 @@
+# Continued pretraining of Llama 3.1 8B.
+# Launch on one node with scripts/launch/torchrun_1x8.sh, or across nodes
+# with scripts/launch/torchrun_multinode.sh / slurm_multinode.sbatch.
+seed: 1
+output_dir: runs/cpt_8b
+max_steps: 20000
+micro_batch_size: 1
+grad_accumulation: 16
+seq_len: 4096
+lr: 0.00003
+weight_decay: 0.1
+betas: [0.9, 0.95]
+warmup_steps: 500
+grad_clip: 1.0
+precision: bf16
+log_every: 1
+save_every: 500
+resume_from: null
+train_path: data/out/open_bn/shards
+text_field: text
+tokenizer: hf
+tokenizer_path: artifacts/tokenizer/llama8b_bn
+device: cuda
+activation_checkpointing: true
+logging:
+  wandb: false
+  tensorboard: true
+  wandb_project: bangla-llm
+distributed:
+  backend: fsdp
+  fsdp_config: configs/train/fsdp_full_shard.yaml
+model:
+  type: hf
+  name: meta-llama/Llama-3.1-8B
+  resize_embeddings: mean

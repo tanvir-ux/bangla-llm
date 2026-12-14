@@ -1,0 +1,49 @@
+{
+  "package_version": "0.1.0",
+  "created_at": "2026-12-14T12:33:38Z",
+  "dataset_name": "bangla-sample-smoke",
+  "config_sha256": "e9dee401227aff768dfc3c09efdb1dac2221875f9e27325cc43c91218901fe7a",
+  "stats": {
+    "input_docs": 23,
+    "dropped_empty": 1,
+    "dropped_lang": 3,
+    "dropped_quality": 2,
+    "quality_reasons": {
+      "repetition": 1,
+      "digits": 1
+    },
+    "dropped_exact": 1,
+    "dropped_near": 1,
+    "output_docs": 15
+  },
+  "shards": [
+    {
+      "path": "shards/shard-00000.jsonl",
+      "docs": 4,
+      "bytes": 2459
+    },
+    {
+      "path": "shards/shard-00001.jsonl",
+      "docs": 4,
+      "bytes": 2229
+    },
+    {
+      "path": "shards/shard-00002.jsonl",
+      "docs": 4,
+      "bytes": 2126
+    },
+    {
+      "path": "shards/shard-00003.jsonl",
+      "docs": 3,
+      "bytes": 1618
+    }
+  ],
+  "sources": [
+    {
+      "name": "sample_fixture",
+      "kind": "local",
+      "license": "Original short texts written as a CPU smoke fixture. Not a redistributed corpus.",
+      "dataset_url": "data/sample/corpus.jsonl"
+    }
+  ]
+}
